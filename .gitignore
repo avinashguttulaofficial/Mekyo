@@ -6,4 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
-.agents/mcp_config.json
+.firebaserc
+firebase.json
+firebase-applet-config.json
+firestore.rules
+firestore.indexes.json

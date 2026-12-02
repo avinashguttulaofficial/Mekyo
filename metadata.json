@@ -1,6 +1,6 @@
 {
-  "name": "Mekyo - Premium AI Prompt Marketplace",
-  "description": "Discover premium AI prompts with real examples, video demonstrations, and production-ready instructions.",
+  "name": "Mekyo",
+  "description": "Premium AI prompt marketplace with cinematic demonstrations, real example outputs, and instant Pro or 24-hour pass access.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
