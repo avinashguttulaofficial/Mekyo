@@ -1,159 +1,173 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { UserProfile, UserRole } from '../types';
-import { supabase } from '../lib/supabase';
-import { fetchUserProfile, updateUserProfile as apiUpdateUserProfile } from '../lib/api';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
+import {
+  User,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut as firebaseSignOut,
+} from 'firebase/auth';
+import { auth, googleAuthProvider } from '../lib/firebase';
+import { apiFetch } from '../lib/api';
+import { AccessStatus, PricingConfig, UserProfile } from '../types/mekyo';
 
-interface AuthContextType {
-  user: UserProfile | null;
-  isAuthenticated: boolean;
-  isAdmin: boolean;
-  isPro: boolean;
-  login: (email: string, pass: string) => Promise<{ success: boolean; error?: string }>;
-  signup: (email: string, pass: string, fullName: string) => Promise<{ success: boolean; error?: string }>;
-  logout: () => Promise<void>;
-  resetPassword: (email: string) => Promise<{ success: boolean; error?: string }>;
-  updatePassword: (password: string) => Promise<{ success: boolean; error?: string }>;
-  updateProfile: (data: Partial<UserProfile>) => Promise<void>;
-  refreshUser: () => Promise<void>;
+interface AuthContextValue {
+  firebaseUser: User | null;
+  profile: UserProfile | null;
+  access: AccessStatus | null;
+  pricing: PricingConfig;
+  loading: boolean;
+  authBusy: boolean;
+  getToken: (forceRefresh?: boolean) => Promise<string | null>;
+  signInWithGoogle: () => Promise<UserProfile | null>;
+  signOut: () => Promise<void>;
+  refreshSession: () => Promise<void>;
+  refreshPricing: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
+const DEFAULT_PRICING: PricingConfig = {
+  freeUsd: 0,
+  proMonthlyUsd: 49,
+  oneDayPassUsd: 9.9,
+  oneDayPassHours: 24,
+  razorpayConfigured: false,
+  labels: {
+    free: 'Free',
+    pro: 'Pro',
+    oneDayPass: 'One-Day Pro Pass',
+  },
+};
 
-export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<UserProfile | null>(null);
-  const [isInitializing, setIsInitializing] = useState(true);
+const AuthContext = createContext<AuthContextValue | null>(null);
 
-  const refreshUser = async () => {
-    if (!supabase) return;
-    const { data: { session } } = await supabase.auth.getSession();
-    if (session?.user) {
-      const profile = await fetchUserProfile(session.user.id);
-      setUser(profile);
-    } else {
-      setUser(null);
-    }
-  };
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [access, setAccess] = useState<AccessStatus | null>(null);
+  const [pricing, setPricing] = useState<PricingConfig>(DEFAULT_PRICING);
+  const [loading, setLoading] = useState(true);
+  const [authBusy, setAuthBusy] = useState(false);
 
-  useEffect(() => {
-    if (supabase) {
-      refreshUser().finally(() => setIsInitializing(false));
-      
-      const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, session) => {
-        if (session?.user) {
-          const profile = await fetchUserProfile(session.user.id);
-          setUser(profile);
-        } else {
-          setUser(null);
-        }
-      });
+  // Store ID token strictly in memory (never localStorage)
+  const tokenRef = useRef<string | null>(null);
 
-      return () => subscription.unsubscribe();
-    } else {
-      setIsInitializing(false);
+  const refreshPricing = useCallback(async () => {
+    try {
+      const data = await apiFetch<PricingConfig>('/api/pricing');
+      setPricing(data);
+    } catch (err) {
+      console.error('Failed to load pricing config:', err);
     }
   }, []);
 
-  const login = async (email: string, pass: string) => {
-    if (!supabase) return { success: false, error: 'Database connection not configured' };
-    const { error, data } = await supabase.auth.signInWithPassword({ email, password: pass });
-    if (error) return { success: false, error: error.message };
-    
-    if (data.user) {
-      const profile = await fetchUserProfile(data.user.id);
-      if (profile?.status === 'suspended') {
-        await supabase.auth.signOut();
-        return { success: false, error: 'Your account has been suspended by administration.' };
-      }
-      setUser(profile);
+  const syncBackendProfile = useCallback(async (user: User | null) => {
+    if (!user) {
+      tokenRef.current = null;
+      setProfile(null);
+      setAccess(null);
+      return null;
     }
-    return { success: true };
-  };
 
-  const signup = async (email: string, pass: string, fullName: string) => {
-    if (!supabase) return { success: false, error: 'Database connection not configured' };
-    const { error, data } = await supabase.auth.signUp({ 
-      email, 
-      password: pass,
-      options: {
-        data: { full_name: fullName }
-      }
+    try {
+      const idToken = await user.getIdToken();
+      tokenRef.current = idToken;
+      const data = await apiFetch<{ profile: UserProfile; access: AccessStatus }>(
+        '/api/me',
+        { token: idToken }
+      );
+      setProfile(data.profile);
+      setAccess(data.access);
+      return data.profile;
+    } catch (error) {
+      console.error('Failed to sync profile with server:', error);
+      setProfile(null);
+      setAccess(null);
+      return null;
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshPricing();
+  }, [refreshPricing]);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      setFirebaseUser(user);
+      await syncBackendProfile(user);
+      setLoading(false);
     });
-    
-    if (error) return { success: false, error: error.message };
-    
-    if (data.session) {
-      // If we got a session, email confirmation was off
-      const profile = await fetchUserProfile(data.user!.id);
-      setUser(profile);
-      return { success: true };
-    } else if (data.user) {
-      // Email confirmation is required
-      return { success: true, error: 'confirmation_required' };
+    return () => unsubscribe();
+  }, [syncBackendProfile]);
+
+  const getToken = useCallback(async (forceRefresh = false) => {
+    const current = auth.currentUser;
+    if (!current) {
+      tokenRef.current = null;
+      return null;
     }
-    
-    return { success: false, error: 'Failed to create account' };
-  };
+    const idToken = await current.getIdToken(forceRefresh);
+    tokenRef.current = idToken;
+    return idToken;
+  }, []);
 
-  const logout = async () => {
-    if (supabase) {
-      await supabase.auth.signOut();
+  const signInWithGoogle = useCallback(async () => {
+    setAuthBusy(true);
+    try {
+      const result = await signInWithPopup(auth, googleAuthProvider);
+      setFirebaseUser(result.user);
+      return await syncBackendProfile(result.user);
+    } finally {
+      setAuthBusy(false);
     }
-    setUser(null);
-  };
+  }, [syncBackendProfile]);
 
-  const resetPassword = async (email: string) => {
-    if (!supabase) return { success: false, error: 'Database connection not configured' };
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
-    });
-    if (error) return { success: false, error: error.message };
-    return { success: true };
-  };
+  const signOut = useCallback(async () => {
+    setAuthBusy(true);
+    try {
+      await firebaseSignOut(auth);
+      tokenRef.current = null;
+      setFirebaseUser(null);
+      setProfile(null);
+      setAccess(null);
+    } finally {
+      setAuthBusy(false);
+    }
+  }, []);
 
-  const updatePassword = async (password: string) => {
-    if (!supabase) return { success: false, error: 'Database connection not configured' };
-    const { error } = await supabase.auth.updateUser({ password });
-    if (error) return { success: false, error: error.message };
-    return { success: true };
-  };
-
-  const updateProfile = async (data: Partial<UserProfile>) => {
-    if (!user || !supabase) return;
-    const updated = { ...user, ...data, updated_at: new Date().toISOString() };
-    await apiUpdateUserProfile(user.id, updated);
-    setUser(updated);
-  };
-
-  if (isInitializing) {
-    // Optionally return a loading spinner here
-    return null;
-  }
+  const refreshSession = useCallback(async () => {
+    await syncBackendProfile(auth.currentUser);
+  }, [syncBackendProfile]);
 
   return (
     <AuthContext.Provider
       value={{
-        user,
-        isAuthenticated: !!user,
-        isAdmin: user?.role === 'admin',
-        isPro: user?.plan === 'pro',
-        login,
-        signup,
-        logout,
-        resetPassword,
-        updatePassword,
-        updateProfile,
-        refreshUser,
+        firebaseUser,
+        profile,
+        access,
+        pricing,
+        loading,
+        authBusy,
+        getToken,
+        signInWithGoogle,
+        signOut,
+        refreshSession,
+        refreshPricing,
       }}
     >
       {children}
     </AuthContext.Provider>
   );
-};
+}
 
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
+export function useAuth() {
+  const ctx = useContext(AuthContext);
+  if (!ctx) {
+    throw new Error('useAuth must be used inside AuthProvider');
   }
-  return context;
-};
+  return ctx;
+}
