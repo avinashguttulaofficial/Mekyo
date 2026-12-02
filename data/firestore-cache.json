@@ -1,0 +1,421 @@
+{
+  "profiles": {
+    "UjZNSIOfaSTHdNLbwftH0M98FTE2": {
+      "id": "UjZNSIOfaSTHdNLbwftH0M98FTE2",
+      "email": "UjZNSIOfaSTHdNLbwftH0M98FTE2@users.mekyo.app",
+      "displayName": "Avinash",
+      "role": "admin",
+      "avatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocKMhOycl2dss5Orx8lnQVQFn8qdSfgopCGKpuAbZ0G7peyFwg=s96-c",
+      "createdAt": "2026-11-25T12:29:55.926Z",
+      "updatedAt": "2026-11-25T12:29:55.926Z"
+    },
+    "ftob8weoPfPff6Q7DKPCieDMdnl2": {
+      "id": "ftob8weoPfPff6Q7DKPCieDMdnl2",
+      "email": "ftob8weoPfPff6Q7DKPCieDMdnl2@users.mekyo.app",
+      "displayName": "DIY",
+      "role": "buyer",
+      "avatarUrl": "https://lh3.googleusercontent.com/a/ACg8ocIdeccu3ogH5pEsOyi243tSc6AigLFX1TMeydXOCjyiuSs0eQ=s96-c",
+      "createdAt": "2026-11-25T12:43:24.531Z",
+      "updatedAt": "2026-11-25T12:43:24.531Z"
+    }
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "Cinema Architecture",
+      "slug": "cinema-architecture",
+      "description": "Anamorphic architectural films and atmospheric coastal landscapes.",
+      "sortOrder": 1,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Commercial Studio",
+      "slug": "commercial-studio",
+      "description": "Tabletop fragrance macros, hardware industrial renders, and gallery branding.",
+      "sortOrder": 2,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Editorial Light",
+      "slug": "editorial-light",
+      "description": "Medium-format fashion lookbooks and chiaroscuro botanical fine art.",
+      "sortOrder": 3,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "name": "Industrial Hardware",
+      "slug": "industrial-hardware",
+      "description": "Precision milled prototypes, aerodynamic wind-tunnels, and aerospace components.",
+      "sortOrder": 4,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "name": "Sculptural Branding",
+      "slug": "sculptural-branding",
+      "description": "Brutalist monolith typography, textured basalt seals, and minimalist identities.",
+      "sortOrder": 5,
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "prompts": [
+    {
+      "id": 1,
+      "title": "Nordic Monolith Anamorphic Film",
+      "slug": "nordic-monolith-anamorphic",
+      "description": "Cinematic 35mm anamorphic wide shot of a brutalist granite monolith emerging from icy Nordic fjord waters.",
+      "fullPrompt": "Cinematic 35mm anamorphic wide shot, brutalist weathered granite monolith emerging from icy Nordic fjord waters, early morning sub-zero fog, diffuse cold blue overcast light, low tide mirror reflections, Hasselblad H6D-100c aesthetic, subtle lens flare, film grain, atmospheric depth, cinematic realism, 8k resolution.",
+      "previewText": "Cinematic 35mm anamorphic wide shot, brutalist weathered granite monolith emerging from icy Nordic fjord...",
+      "coverImageUrl": "/src/assets/images/hero_nordic_monolith_1795598789085.jpg",
+      "categoryId": 1,
+      "supportedModel": "Sora 2",
+      "difficultyLevel": "Intermediate",
+      "useCase": "Cinematic Concept Art & Film Establishing Shots",
+      "collectionName": "Cinema Architecture",
+      "accessType": "pro",
+      "status": "published",
+      "isFeatured": true,
+      "isTrending": true,
+      "copyCount": 142,
+      "viewCount": 1850,
+      "media": [
+        {
+          "id": 1,
+          "promptId": 1,
+          "mediaType": "example_image",
+          "mediaUrl": "/src/assets/images/hero_nordic_monolith_1795598789085.jpg",
+          "sortOrder": 0
+        }
+      ],
+      "createdAt": "2026-01-02T00:00:00.000Z",
+      "updatedAt": "2026-01-02T00:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Obsidian Fragrance Studio Macro",
+      "slug": "obsidian-fragrance-macro",
+      "description": "Luxury high-end commercial fragrance bottle carved from fluted raw volcanic obsidian on black quartz sand.",
+      "fullPrompt": "Tabletop macro commercial photography, luxury bespoke perfume bottle crafted from fluted obsidian and brushed titanium, resting on wet volcanic sand, fine water droplets misting the glass surface, dramatic directional side rim lighting, deep black shadows, soft champagne highlights, phase one camera quality, f/4 macro sharpness.",
+      "previewText": "Tabletop macro commercial photography, luxury bespoke perfume bottle crafted from fluted obsidian...",
+      "coverImageUrl": "/src/assets/images/prompt_obsidian_fragrance_1795598792098.jpg",
+      "categoryId": 2,
+      "supportedModel": "Runway Gen-3",
+      "difficultyLevel": "Advanced",
+      "useCase": "Luxury Product Advertising & Commercial CG",
+      "collectionName": "Commercial Studio",
+      "accessType": "pro",
+      "isFeatured": true,
+      "isTrending": true,
+      "copyCount": 98,
+      "viewCount": 1240,
+      "media": [
+        {
+          "id": 2,
+          "promptId": 2,
+          "mediaType": "example_image",
+          "mediaUrl": "/src/assets/images/prompt_obsidian_fragrance_1795598792098.jpg",
+          "sortOrder": 0
+        }
+      ],
+      "createdAt": "2026-01-03T00:00:00.000Z",
+      "updatedAt": "2026-01-03T00:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "title": "High Couture Chiaroscuro Portrait",
+      "slug": "couture-chiaroscuro-portrait",
+      "description": "Dramatic medium-format editorial fashion portrait featuring avant-garde pleated silk drape sculpture.",
+      "fullPrompt": "Editorial fashion portrait, medium format 80mm lens, model wearing architectural sculptural pleated raw silk hood, extreme chiaroscuro Rembrandt lighting, rich deep velour shadow falloff, subtle skin texture, natural pores, caught in a suspended breeze, muted earth tones, haute couture high fashion aesthetic.",
+      "previewText": "Editorial fashion portrait, medium format 80mm lens, model wearing architectural sculptural pleated raw silk...",
+      "coverImageUrl": "/src/assets/images/prompt_couture_portrait_1795598794788.jpg",
+      "categoryId": 3,
+      "supportedModel": "Midjourney v6.1",
+      "difficultyLevel": "Beginner",
+      "useCase": "Fashion Lookbooks & Creative Art Direction",
+      "collectionName": "Editorial Light",
+      "accessType": "free",
+      "status": "published",
+      "isFeatured": false,
+      "isTrending": true,
+      "copyCount": 310,
+      "viewCount": 2950,
+      "media": [
+        {
+          "id": 3,
+          "promptId": 3,
+          "mediaType": "example_image",
+          "mediaUrl": "/src/assets/images/prompt_couture_portrait_1795598794788.jpg",
+          "sortOrder": 0
+        }
+      ],
+      "createdAt": "2026-01-04T00:00:00.000Z",
+      "updatedAt": "2026-01-04T00:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "title": "Basalt Pavilion on Dune Coast",
+      "slug": "dune-basalt-architectural",
+      "description": "Minimalist cantilevered concrete and basalt tea pavilion nestled among desert wind-carved sand dunes.",
+      "fullPrompt": "Architectural photography of a low-profile cantilevered black basalt and raw board-formed concrete pavilion perched on crest of golden wind-swept sand dunes, warm low evening golden hour light, long razor shadows, glass reflections of desert horizon, architectural digest editorial cover quality.",
+      "previewText": "Architectural photography of a low-profile cantilevered black basalt and raw board-formed concrete pavilion...",
+      "coverImageUrl": "/src/assets/images/prompt_dune_basalt_1795598796664.jpg",
+      "categoryId": 1,
+      "supportedModel": "Flux 1.1 Pro",
+      "difficultyLevel": "Intermediate",
+      "useCase": "Modern Architecture & Landscape Visualization",
+      "collectionName": "Cinema Architecture",
+      "accessType": "pro",
+      "status": "published",
+      "isFeatured": true,
+      "isTrending": false,
+      "copyCount": 76,
+      "viewCount": 910,
+      "media": [
+        {
+          "id": 4,
+          "promptId": 4,
+          "mediaType": "example_image",
+          "mediaUrl": "/src/assets/images/prompt_dune_basalt_1795598796664.jpg",
+          "sortOrder": 0
+        }
+      ],
+      "createdAt": "2026-01-05T00:00:00.000Z",
+      "updatedAt": "2026-01-05T00:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "title": "Matte Aluminum Tactile Hardware",
+      "slug": "tactile-hardware-industrial",
+      "description": "Precision milled audio synthesizer interface with tactile knurled dials and illuminated LED ring meters.",
+      "fullPrompt": "Industrial design studio rendering, precision CNC anodized space grey aluminum modular audio control unit, knurled knurling on rotary knobs, tactile orange mechanical switches, micro-perforated cooling grilles, shallow depth of field, softbox diffuse studio lighting, Dieter Rams design ethos.",
+      "previewText": "Industrial design studio rendering, precision CNC anodized space grey aluminum modular audio control...",
+      "coverImageUrl": "/src/assets/images/prompt_tactile_hardware_1795598795980.jpg",
+      "categoryId": 4,
+      "supportedModel": "Kling 1.5",
+      "difficultyLevel": "Intermediate",
+      "useCase": "Hardware Industrial Design & CMF Presentations",
+      "collectionName": null,
+      "accessType": "free",
+      "status": "published",
+      "isFeatured": false,
+      "isTrending": false,
+      "copyCount": 64,
+      "viewCount": 780,
+      "media": [
+        {
+          "id": 5,
+          "promptId": 5,
+          "mediaType": "example_image",
+          "mediaUrl": "/src/assets/images/prompt_tactile_hardware_1795598795980.jpg",
+          "sortOrder": 0
+        }
+      ],
+      "createdAt": "2026-01-06T00:00:00.000Z",
+      "updatedAt": "2026-01-06T00:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "title": "Brutalist Sculptural Identity Monogram",
+      "slug": "sculptural-brand-identity",
+      "description": "Cast bronze architectural emblem embossed into heavy cotton rag paper in an art gallery catalogue spread.",
+      "fullPrompt": "Editorial graphic design mockup, debossed geometric sculptural brand monogram on 600gsm raw off-white cotton cardstock, cast bronze metal medallion, tactile paper grain texture, overhead soft museum light, minimal layout, elegant typography accents, Pentagram studio branding presentation.",
+      "previewText": "Editorial graphic design mockup, debossed geometric sculptural brand monogram on 600gsm raw off-white cotton...",
+      "coverImageUrl": "/src/assets/images/prompt_sculptural_brand_1795598791720.jpg",
+      "categoryId": 5,
+      "supportedModel": "Midjourney v6.1",
+      "difficultyLevel": "Beginner",
+      "useCase": "Brand Identity & Luxury Print Design",
+      "collectionName": "Commercial Studio",
+      "accessType": "pro",
+      "status": "published",
+      "isFeatured": false,
+      "isTrending": true,
+      "copyCount": 112,
+      "viewCount": 1430,
+      "media": [
+        {
+          "id": 6,
+          "promptId": 6,
+          "mediaType": "example_image",
+          "mediaUrl": "/src/assets/images/prompt_sculptural_brand_1795598791720.jpg",
+          "sortOrder": 0
+        }
+      ],
+      "createdAt": "2026-01-07T00:00:00.000Z",
+      "updatedAt": "2026-01-07T00:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "title": "Aerodynamic Wind Tunnel Supercar",
+      "slug": "wind-tunnel-prototype",
+      "description": "Next-generation electric hypercar aerodynamic validation test in a dark aerospace wind tunnel with smoke streams.",
+      "fullPrompt": "Aerospace wind tunnel test, full-scale sculpted carbon fibre electric hypercar prototype, glowing neon laminar green and cyan smoke flow lines tracing aerodynamic contour curves, high-speed shutter frozen particle detail, dramatic backlighting, wet reflective floor, technical telemetry monitors, cinematic realism.",
+      "previewText": "Aerospace wind tunnel test, full-scale sculpted carbon fibre electric hypercar prototype, glowing neon laminar...",
+      "coverImageUrl": "/src/assets/images/prompt_wind_tunnel_car_1795598793316.jpg",
+      "categoryId": 4,
+      "supportedModel": "Sora 2",
+      "difficultyLevel": "Advanced",
+      "useCase": "Automotive Concept Design & Aerodynamics",
+      "collectionName": null,
+      "accessType": "pro",
+      "status": "published",
+      "isFeatured": true,
+      "isTrending": true,
+      "copyCount": 189,
+      "viewCount": 2414,
+      "media": [
+        {
+          "id": 7,
+          "promptId": 7,
+          "mediaType": "example_image",
+          "mediaUrl": "/src/assets/images/prompt_wind_tunnel_car_1795598793316.jpg",
+          "sortOrder": 0
+        }
+      ],
+      "createdAt": "2026-01-08T00:00:00.000Z",
+      "updatedAt": "2026-01-08T00:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "title": "Dark Field Botanical Bloom",
+      "slug": "chiaroscuro-botanical-fine-art",
+      "description": "Fine art chiaroscuro macro photograph of rare iridescent night-blooming orchid petals unfolding.",
+      "fullPrompt": "Fine art botanical photography, single night-blooming black and indigo orchid, delicate velvet petal edges, microscopic pollen grains, subtle internal bioluminescence, velvety pitch-black backdrop, soft directional fiber-optic spotlight, Nick Knight botanical style, sublime stillness, 8k resolution.",
+      "previewText": "Fine art botanical photography, single night-blooming black and indigo orchid, delicate velvet petal edges...",
+      "coverImageUrl": "/src/assets/images/prompt_chiaroscuro_flora_1795598794919.jpg",
+      "categoryId": 3,
+      "supportedModel": "Flux 1.1 Pro",
+      "difficultyLevel": "Beginner",
+      "useCase": "Fine Art Wall Murals & Exhibition Prints",
+      "collectionName": "Editorial Light",
+      "accessType": "free",
+      "status": "published",
+      "isFeatured": false,
+      "isTrending": false,
+      "copyCount": 220,
+      "viewCount": 1983,
+      "media": [
+        {
+          "id": 8,
+          "promptId": 8,
+          "mediaType": "example_image",
+          "mediaUrl": "/src/assets/images/prompt_chiaroscuro_flora_1795598794919.jpg",
+          "sortOrder": 0
+        }
+      ],
+      "createdAt": "2026-01-09T00:00:00.000Z",
+      "updatedAt": "2026-01-09T00:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "title": "mainframe",
+      "slug": "mainframe",
+      "description": "Create stunning cinematic architectural visuals with professional lighting, refined materials, and carefully composed environments. Designed for creators who want to produce premium, editorial-quality architectural imagery with AI.",
+      "fullPrompt": "# Mekyo — Premium Prompt Product Creation UI/UX Redesign\n\nRedesign the existing **Create New Prompt Product** admin page for Mekyo, a premium AI prompt marketplace.\n\nReference design:\nhttps://mainframe-phi-eight.vercel.app/\n\n## Design direction\n\nCreate a premium, minimal, dark editorial SaaS interface inspired by modern creative software dashboards.\n\nThe interface should feel:\n- Premium and professional\n- Minimal, not crowded\n- Editorial and visually sophisticated\n- Clean typography with strong hierarchy\n- Smooth and subtle interactions\n- Designed for efficient admin workflows\n\nUse a dark graphite background, refined borders, muted secondary text, generous spacing, and restrained accent colors.\n\nAvoid generic dashboard templates, excessive gradients, unnecessary glassmorphism, oversized cards, and cluttered layouts.\n\n## Page structure\n\nCreate a polished page titled:\n\n**Create New Prompt Product**\n\nSubtitle:\n\"Publish a new prompt to the Mekyo marketplace.\"\n\nTop navigation:\n- Back to Products\n- Save Draft\n- Preview Product\n- Publish Product\n\nOrganize the form into the following sections.\n\n### 1. Product Identity\n\nFields:\n- Prompt Title (required)\n- URL Slug (auto-generated, editable)\n- Category (required)\n- Collection Name (optional)\n- Difficulty Level\n\nCategories:\n- Cinema Architecture\n- Commercial Studio\n- Editorial Light\n- Industrial Hardware\n- Sculptural Branding\n\nDifficulty:\n- Beginner\n- Intermediate\n- Advanced\n\nUse compact, elegant selectable cards or dropdowns where appropriate.\n\n### 2. AI Compatibility\n\nFields:\n- Supported AI Model (required)\n- Estimated Use Case\n\nMake supported AI models searchable and easy to select.\n\n### 3. Product Presentation\n\nFields:\n- Public Description (required)\n- Public Limited Preview Text (required)\n- Cover Image\n- Demo Video\n- Example Output Media\n\nThe public description should explain the prompt's value and intended result.\n\nThe limited preview must be clearly labeled:\n\n\"Visible to everyone before unlocking.\"\n\nThe example media and demo video should have elegant upload areas, previews, and clear empty states.\n\n### 4. Protected Prompt Content\n\nFields:\n- Complete Protected Prompt (required)\n\nUse a dedicated large prompt editor with:\n- Monospace or carefully selected editorial typography\n- Comfortable line height\n- Character and word count\n- Autosave indicator\n- Clear protected-content labeling\n\nDisplay a subtle security notice:\n\n\"Premium prompt content is protected and only accessible to authorized users.\"\n\nDo not expose the complete prompt publicly for Pro products.\n\n### 5. Access and Publishing\n\nAccess tier:\n- Free ($0)\n- Pro (Locked)\n\nPublishing status:\n- Draft\n- Published\n- Archived\n\nUse clear visual indicators for access tier and publishing status.\n\n## UX requirements\n\n- Use a responsive two-column layout on desktop where appropriate.\n- Keep the main form in the larger column.\n- Add a compact sticky sidebar for product status, access tier, and publishing actions.\n- On mobile, use a single-column layout.\n- Show required-field validation inline.\n- Preserve existing form state and values.\n- Support saving drafts without publishing.\n- Prevent accidental loss of unsaved changes.\n- Provide clear loading, success, and error states.\n- Use subtle hover, focus, and transition effects.\n- Ensure accessibility and keyboard navigation.\n\n## Functional preservation\n\nThis is a UI/UX redesign, not a backend rebuild.\n\nPreserve all existing:\n- React components and application architecture\n- Form submission logic\n- Database integrations\n- Supabase authentication and authorization\n- Existing field names and data mappings\n- Upload functionality\n- API calls and endpoints\n- Validation logic\n- Admin permissions\n- Product creation and editing workflows\n\nDo not rename existing database columns, API fields, function names, or integration hooks unless absolutely necessary and explicitly justified.\n\nDo not use mock functionality for existing working features.\n\n## Security\n\nThe complete protected prompt must never be included in public responses for Pro products.\n\nEnsure access control is enforced through the existing backend and Supabase security policies.\n\nDo not rely on frontend visibility conditions to protect premium content.\n\n## Final objective\n\nDeliver a production-quality Mekyo admin product creation experience that feels like a premium creative SaaS platform.\n\nThe result should be visually refined, easy to use, responsive, and fully integrated with the existing application.",
+      "previewText": "A cinematic architectural composition featuring monumental geometric forms, warm natural stone, dramatic directional lighting, and a refined editorial atmosphere...",
+      "coverImageUrl": "/uploads/72d86890-bccf-404f-935f-bdf3fabd410e.png",
+      "categoryId": 5,
+      "supportedModel": "Midjourney v7",
+      "difficultyLevel": "Intermediate",
+      "useCase": "",
+      "collectionName": null,
+      "accessType": "free",
+      "status": "published",
+      "isFeatured": false,
+      "isTrending": false,
+      "copyCount": 2,
+      "viewCount": 8,
+      "media": [],
+      "createdAt": "2026-11-25T12:42:52.434Z",
+      "updatedAt": "2026-11-25T12:42:52.434Z"
+    }
+  ],
+  "favorites": [],
+  "purchases": [
+    {
+      "id": 1,
+      "userId": "ftob8weoPfPff6Q7DKPCieDMdnl2",
+      "productType": "pro_monthly",
+      "amount": 49,
+      "currency": "USD",
+      "status": "pending",
+      "paymentReference": null,
+      "createdAt": "2026-11-25T11:35:03.025Z"
+    },
+    {
+      "id": 2,
+      "userId": "ftob8weoPfPff6Q7DKPCieDMdnl2",
+      "productType": "one_day_pass",
+      "amount": 9.9,
+      "currency": "USD",
+      "status": "pending",
+      "paymentReference": null,
+      "createdAt": "2026-11-25T11:49:48.832Z"
+    },
+    {
+      "id": 3,
+      "userId": "ftob8weoPfPff6Q7DKPCieDMdnl2",
+      "productType": "pro_monthly",
+      "productReference": "order_U4PdUoYIe03WIl",
+      "amount": 49,
+      "currency": "USD",
+      "status": "pending",
+      "paymentReference": null,
+      "createdAt": "2026-11-25T12:44:01.251Z"
+    }
+  ],
+  "subscriptions": [],
+  "transactions": [
+    {
+      "id": 1,
+      "userId": "ftob8weoPfPff6Q7DKPCieDMdnl2",
+      "productType": "pro_monthly",
+      "amount": 49,
+      "currency": "USD",
+      "provider": "razorpay",
+      "providerPaymentId": null,
+      "status": "created",
+      "createdAt": "2026-11-25T11:35:03.025Z",
+      "updatedAt": "2026-11-25T11:35:03.025Z"
+    },
+    {
+      "id": 2,
+      "userId": "ftob8weoPfPff6Q7DKPCieDMdnl2",
+      "productType": "one_day_pass",
+      "amount": 9.9,
+      "currency": "USD",
+      "provider": "razorpay",
+      "providerPaymentId": null,
+      "status": "created",
+      "createdAt": "2026-11-25T11:49:48.832Z",
+      "updatedAt": "2026-11-25T11:49:48.832Z"
+    },
+    {
+      "id": 3,
+      "userId": "ftob8weoPfPff6Q7DKPCieDMdnl2",
+      "productType": "pro_monthly",
+      "amount": 49,
+      "currency": "USD",
+      "provider": "razorpay",
+      "providerOrderId": "order_U4PdUoYIe03WIl",
+      "providerPaymentId": null,
+      "status": "created",
+      "createdAt": "2026-11-25T12:44:01.251Z",
+      "updatedAt": "2026-11-25T12:44:01.251Z"
+    }
+  ],
+  "settings": {
+    "freeUsd": 0,
+    "proMonthlyUsd": 49,
+    "oneDayPassUsd": 9.9,
+    "oneDayPassHours": 24,
+    "labels": {
+      "free": "Free",
+      "pro": "Pro",
+      "oneDayPass": "One-Day Pro Pass"
+    }
+  }
+}
