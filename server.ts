@@ -186,7 +186,10 @@ app.get('/api/prompts', optionalAuth, async (req: AuthRequest, res) => {
     const search = typeof req.query.search === 'string' ? req.query.search : undefined;
     const category = typeof req.query.category === 'string' ? req.query.category : undefined;
     const model = typeof req.query.model === 'string' ? req.query.model : undefined;
-    const access = typeof req.query.access === 'string' ? req.query.access : undefined;
+    const access =
+      req.query.access === 'free' || req.query.access === 'pro'
+        ? req.query.access
+        : undefined;
     const collection =
       typeof req.query.collection === 'string' ? req.query.collection : undefined;
     const featured = req.query.featured === 'true';
@@ -282,7 +285,7 @@ app.post('/api/prompts/:id/copy', requireAuth, async (req: AuthRequest, res) => 
     if (!result) {
       return res.status(404).json({ error: 'Prompt not found' });
     }
-    if (result.forbidden) {
+    if ('forbidden' in result) {
       return res.status(403).json({
         error: 'Active Pro subscription or 24-hour One-Day Pass required to copy this prompt',
       });
@@ -691,10 +694,10 @@ app.put('/api/admin/settings', requireAuth, requireAdmin, async (req, res) => {
         .json({ error: parsed.error.issues[0]?.message || 'Invalid settings' });
     }
     const pricing = await updateSiteSettings({
-      pricing_free_usd: String(parsed.data.pricing_free_usd),
-      pricing_pro_monthly_usd: String(parsed.data.pricing_pro_monthly_usd),
-      pricing_one_day_pass_usd: String(parsed.data.pricing_one_day_pass_usd),
-      pricing_one_day_pass_hours: String(parsed.data.pricing_one_day_pass_hours),
+      pricing_free_usd: Number(parsed.data.pricing_free_usd),
+      pricing_pro_monthly_usd: Number(parsed.data.pricing_pro_monthly_usd),
+      pricing_one_day_pass_usd: Number(parsed.data.pricing_one_day_pass_usd),
+      pricing_one_day_pass_hours: Number(parsed.data.pricing_one_day_pass_hours),
       label_free: parsed.data.label_free,
       label_pro: parsed.data.label_pro,
       label_one_day_pass: parsed.data.label_one_day_pass,

@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+.firebaserc
+firebase.json
+firebase-applet-config.json
+firestore.rules
+firestore.indexes.json
